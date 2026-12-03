@@ -1,3 +1,4 @@
+
 package testing;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -7,12 +8,12 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Starter test suite for Step 1.
- * 
+ *
  * In Step 1, students will complete these tests to verify:
  * - Default, 1-param, and 3-param constructors
  * - isEquilateral(), isIsosceles(), and isScalene() classification
  * - Independent copy() cloning behavior
- * 
+ *
  * @author mdixon (adapted by Sudan Pudasaini)
  */
 @DisplayName("Step 1: Triangle Classification & Construction Tests")
@@ -79,13 +80,13 @@ public class Step1TriangleClassificationTest {
     @Test
     @DisplayName("isIsosceles correctly handles different pairs of equal sides")
     void testIsIsoscelesPermutations() {
-        Triangle triAB = new Triangle(10, 10, 20); // A == B != C
+        Triangle triAB = new Triangle(10, 10, 20);
         assertTrue(triAB.isIsosceles());
 
-        Triangle triBC = new Triangle(20, 10, 10); // B == C != A
+        Triangle triBC = new Triangle(20, 10, 10);
         assertTrue(triBC.isIsosceles());
 
-        Triangle triAC = new Triangle(10, 20, 10); // A == C != B
+        Triangle triAC = new Triangle(10, 20, 10);
         assertTrue(triAC.isIsosceles());
     }
 
@@ -95,15 +96,27 @@ public class Step1TriangleClassificationTest {
         Triangle original = new Triangle(5, 5, 5);
         Triangle cloned = original.copy();
 
-        // Mutate clone
+        assertNotSame(original, cloned);
+
         cloned.setSides(10, 20, 30);
 
-        // Original remains equilateral
         assertTrue(original.isEquilateral());
         assertFalse(original.isScalene());
 
-        // Clone has updated scalene state
         assertTrue(cloned.isScalene());
         assertFalse(cloned.isEquilateral());
+    }
+
+    @Test
+    @DisplayName("Changing the original does not affect the copied triangle")
+    void testOriginalDoesNotChangeCopy() {
+        Triangle original = new Triangle(5, 6, 7);
+        Triangle cloned = original.copy();
+
+        original.setSides(10, 20, 30);
+
+        assertEquals(5, cloned.getSideA());
+        assertEquals(6, cloned.getSideB());
+        assertEquals(7, cloned.getSideC());
     }
 }
