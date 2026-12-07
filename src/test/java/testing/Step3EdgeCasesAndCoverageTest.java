@@ -33,7 +33,12 @@ public class Step3EdgeCasesAndCoverageTest {
         assertTrue(tri.getSideA() > 0, "Side A must be strictly positive");
         assertTrue(tri.getSideB() > 0, "Side B must be strictly positive");
         assertTrue(tri.getSideC() > 0, "Side C must be strictly positive");
+
+        assertEquals(Math.abs(a), tri.getSideA());
+        assertEquals(Math.abs(b), tri.getSideB());
+        assertEquals(Math.abs(c), tri.getSideC());
     }
+
 
     @Test
     @DisplayName("setSides(length, other) sets sideA and sideB to length, and sideC to other")
